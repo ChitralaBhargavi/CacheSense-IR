@@ -20,8 +20,10 @@ target_include_directories(cachesense_gemm PUBLIC include)
 target_compile_definitions(cachesense_gemm PRIVATE CACHESENSE_GEMM_BUILD)
 set_target_properties(cachesense_gemm PROPERTIES
     OUTPUT_NAME cachesense_gemm
-    PREFIX ""
 )
+if(WIN32)
+    set_target_properties(cachesense_gemm PROPERTIES PREFIX "")
+endif()
 
 add_executable(cachesense src/main.cpp)
 target_link_libraries(cachesense PRIVATE gemm)
