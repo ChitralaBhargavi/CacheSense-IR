@@ -1,0 +1,13 @@
+{
+  "baseline": "gemm-real",
+  "thresholds": {"warning_percent": 5, "failure_percent": 10, "minimum_samples": 3, "maximum_coefficient_of_variation": 0.10000000000000001},
+  "baseline_metadata": {"os": "Windows", "architecture": "x86_64", "cpu": "12th Gen Intel(R) Core(TM) i5-12450H", "compiler": "GCC 16.2.0", "build_type": "Release"},
+  "current_metadata": {"os": "Windows", "architecture": "x86_64", "cpu": "12th Gen Intel(R) Core(TM) i5-12450H", "compiler": "GCC 16.2.0", "build_type": "Release"},
+  "counter_availability": "not_requested",
+  "has_failure": false,
+  "comparisons": [
+    {"workload": "matmul:16x16x16", "implementation": "Naive", "baseline_median_ms": 0.0067000000000000002, "current_median_ms": 0.0061999999999999998, "absolute_difference_ms": -0.00050000000000000044, "percentage_change": -7.4626865671641855, "threshold_percent": 10, "baseline_sample_count": 5, "current_sample_count": 5, "status": "INCONCLUSIVE", "explanation": "One or both measurements are unstable by the configured coefficient-of-variation limit.", "counter_provider": "not_requested", "counter_status": "not_requested"},
+    {"workload": "matmul:16x16x16", "implementation": "Blocked", "baseline_median_ms": 0.0041000000000000003, "current_median_ms": 0.0040000000000000001, "absolute_difference_ms": -0.00010000000000000026, "percentage_change": -2.4390243902439086, "threshold_percent": 10, "baseline_sample_count": 5, "current_sample_count": 5, "status": "IMPROVEMENT", "explanation": "Current median latency is lower than the baseline.", "counter_provider": "not_requested", "counter_status": "not_requested"},
+    {"workload": "matmul:16x16x16", "implementation": "SIMD", "baseline_median_ms": 0.0047000000000000002, "current_median_ms": 0.0044000000000000003, "absolute_difference_ms": -0.00029999999999999992, "percentage_change": -6.3829787234042534, "threshold_percent": 10, "baseline_sample_count": 5, "current_sample_count": 5, "status": "IMPROVEMENT", "explanation": "Current median latency is lower than the baseline.", "counter_provider": "not_requested", "counter_status": "not_requested"}
+  ]
+}

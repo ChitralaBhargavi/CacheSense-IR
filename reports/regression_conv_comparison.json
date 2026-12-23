@@ -1,0 +1,12 @@
+{
+  "baseline": "conv-real",
+  "thresholds": {"warning_percent": 5, "failure_percent": 10, "minimum_samples": 3, "maximum_coefficient_of_variation": 0.10000000000000001},
+  "baseline_metadata": {"os": "Windows", "architecture": "x86_64", "cpu": "12th Gen Intel(R) Core(TM) i5-12450H", "compiler": "GCC 16.2.0", "build_type": "Release"},
+  "current_metadata": {"os": "Windows", "architecture": "x86_64", "cpu": "12th Gen Intel(R) Core(TM) i5-12450H", "compiler": "GCC 16.2.0", "build_type": "Release"},
+  "counter_availability": "not_requested",
+  "has_failure": true,
+  "comparisons": [
+    {"workload": "s16_c3x8_k1x1_valid_s1", "implementation": "Reference", "baseline_median_ms": 0.054300000000000001, "current_median_ms": 0.046800000000000001, "absolute_difference_ms": -0.0074999999999999997, "percentage_change": -13.812154696132595, "threshold_percent": 10, "baseline_sample_count": 5, "current_sample_count": 5, "status": "INCONCLUSIVE", "explanation": "One or both measurements are unstable by the configured coefficient-of-variation limit.", "counter_provider": "not_requested", "counter_status": "not_requested"},
+    {"workload": "s16_c3x8_k1x1_valid_s1", "implementation": "Blocked", "baseline_median_ms": 0.070999999999999994, "current_median_ms": 0.084900000000000003, "absolute_difference_ms": 0.01390000000000001, "percentage_change": 19.57746478873241, "threshold_percent": 10, "baseline_sample_count": 5, "current_sample_count": 5, "status": "REGRESSION", "explanation": "Median latency increased at least the failure threshold and both runs passed the stability/sample checks. This is a threshold-based result, not a statistical significance claim.", "counter_provider": "not_requested", "counter_status": "not_requested"}
+  ]
+}

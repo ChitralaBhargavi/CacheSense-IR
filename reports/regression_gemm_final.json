@@ -1,0 +1,10 @@
+{
+  "benchmark": "gemm_fp64",
+  "metadata": {"os": "Windows", "architecture": "x86_64", "cpu": "12th Gen Intel(R) Core(TM) i5-12450H", "compiler": "GCC 16.2.0", "build_type": "Release"},
+  "hardware_counters": {"available": false, "requested": false, "provider": "not_requested", "status": "not_requested", "reason": "Counter collection was not requested.", "events": []},
+  "records": [
+    {"m": 16, "k": 16, "n": 16, "kernel": "Naive", "block_size": null, "warmup_count": 2, "repetition_count": 5, "latency_ms": {"median": 0.002, "minimum": 0.0019, "mean": 0.0020200000000000001, "standard_deviation": 9.7979589711327166e-05, "maximum": 0.0022000000000000001}, "estimated_flops": 8192, "estimated_gflops": 4.09599999999999991483, "speedup_vs_naive": 1, "correctness": "PASS", "hardware_counters": {"provider": "not_requested", "status": "not_requested", "ipc": null, "cache_miss_rate": null, "error": "", "events": []}},
+    {"m": 16, "k": 16, "n": 16, "kernel": "Blocked", "block_size": 16, "warmup_count": 2, "repetition_count": 5, "latency_ms": {"median": 0.0014, "minimum": 0.0012999999999999999, "mean": 0.0014, "standard_deviation": 6.3245553203367618e-05, "maximum": 0.0015}, "estimated_flops": 8192, "estimated_gflops": 5.85142857142857148811, "speedup_vs_naive": 1.4285714285714286, "correctness": "PASS", "hardware_counters": {"provider": "not_requested", "status": "not_requested", "ipc": null, "cache_miss_rate": null, "error": "", "events": []}},
+    {"m": 16, "k": 16, "n": 16, "kernel": "SIMD", "block_size": null, "warmup_count": 2, "repetition_count": 5, "latency_ms": {"median": 0.0015, "minimum": 0.0015, "mean": 0.0015200000000000001, "standard_deviation": 4.0000000000000017e-05, "maximum": 0.0016000000000000001}, "estimated_flops": 8192, "estimated_gflops": 5.46133333333333321992, "speedup_vs_naive": 1.3333333333333333, "correctness": "PASS", "hardware_counters": {"provider": "not_requested", "status": "not_requested", "ipc": null, "cache_miss_rate": null, "error": "", "events": []}}
+  ]
+}

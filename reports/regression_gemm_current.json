@@ -1,0 +1,10 @@
+{
+  "benchmark": "gemm_fp64",
+  "metadata": {"os": "Windows", "architecture": "x86_64", "cpu": "12th Gen Intel(R) Core(TM) i5-12450H", "compiler": "GCC 16.2.0", "build_type": "Release"},
+  "hardware_counters": {"available": false, "requested": false, "provider": "not_requested", "status": "not_requested", "reason": "Counter collection was not requested.", "events": []},
+  "records": [
+    {"m": 16, "k": 16, "n": 16, "kernel": "Naive", "block_size": null, "warmup_count": 2, "repetition_count": 5, "latency_ms": {"median": 0.0061999999999999998, "minimum": 0.0061000000000000004, "mean": 0.0065799999999999999, "standard_deviation": 0.00076262703859750452, "maximum": 0.0080999999999999996}, "estimated_flops": 8192, "estimated_gflops": 1.32129032258064520774, "speedup_vs_naive": 1, "correctness": "PASS", "hardware_counters": {"provider": "not_requested", "status": "not_requested", "ipc": null, "cache_miss_rate": null, "error": "", "events": []}},
+    {"m": 16, "k": 16, "n": 16, "kernel": "Blocked", "block_size": 16, "warmup_count": 2, "repetition_count": 5, "latency_ms": {"median": 0.0040000000000000001, "minimum": 0.0038999999999999998, "mean": 0.0040200000000000001, "standard_deviation": 0.00011661903789690605, "maximum": 0.0041999999999999997}, "estimated_flops": 8192, "estimated_gflops": 2.04799999999999995741, "speedup_vs_naive": 1.5499999999999998, "correctness": "PASS", "hardware_counters": {"provider": "not_requested", "status": "not_requested", "ipc": null, "cache_miss_rate": null, "error": "", "events": []}},
+    {"m": 16, "k": 16, "n": 16, "kernel": "SIMD", "block_size": null, "warmup_count": 2, "repetition_count": 5, "latency_ms": {"median": 0.0044000000000000003, "minimum": 0.0043, "mean": 0.0044800000000000005, "standard_deviation": 0.00021354156504062611, "maximum": 0.0048999999999999998}, "estimated_flops": 8192, "estimated_gflops": 1.86181818181818170598, "speedup_vs_naive": 1.4090909090909089, "correctness": "PASS", "hardware_counters": {"provider": "not_requested", "status": "not_requested", "ipc": null, "cache_miss_rate": null, "error": "", "events": []}}
+  ]
+}

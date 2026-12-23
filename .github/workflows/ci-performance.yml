@@ -1,0 +1,121 @@
+name: CacheSense-IR CI and Performance Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      baseline_run_id:
+        description: Reviewed baseline-candidate workflow run ID (optional)
+        required: false
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  validate-and-benchmark:
+    name: ${{ matrix.os }} C++17 validation and performance
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    env:
+      BASELINE_RUN_ID: ${{ github.event.inputs.baseline_run_id || vars.PERFORMANCE_BASELINE_RUN_ID }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install GCC and Ninja on Windows
+        if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+
+      - name: Configure CMake
+        shell: bash
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++
+
+      - name: Build all targets
+        shell: bash
+        run: |
+          set -o pipefail
+          cmake --build build --parallel 2 2>&1 | tee build.log
+
+      - name: Run CTest suite
+        shell: bash
+        run: |
+          set -o pipefail
+          ctest --test-dir build --output-on-failure 2>&1 | tee ctest.log
+
+      - name: Set up Python for deterministic differential validation
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install pinned CPU validation dependencies
+        shell: bash
+        run: python -m pip install -r python/requirements.txt
+
+      - name: Validate GEMM and Conv2D against CPU references
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            export CACHESENSE_GEMM_LIBRARY="$PWD/build/cachesense_gemm.dll"
+          else
+            export CACHESENSE_GEMM_LIBRARY="$PWD/build/libcachesense_gemm.so"
+          fi
+          python python/validate_pytorch.py
+          python python/validate_typed_gemm.py
+          python python/validate_convolution.py
+
+      - name: Download explicitly approved baseline artifact
+        if: ${{ env.BASELINE_RUN_ID != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork == false) }}
+        uses: actions/download-artifact@v4
+        with:
+          name: performance-baseline-candidate-${{ matrix.os }}-${{ env.BASELINE_RUN_ID }}
+          run-id: ${{ env.BASELINE_RUN_ID }}
+          path: approved-baseline
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+
+      - name: Run benchmarks and regression comparison
+        shell: bash
+        env:
+          BASELINE_DIR: ${{ env.BASELINE_RUN_ID != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork == false) && 'approved-baseline' || '' }}
+        run: bash ci/run_performance_gate.sh
+
+      - name: Explain baseline gate status for forked pull requests
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork == true && env.BASELINE_RUN_ID != '' }}
+        run: echo "::warning::Baseline artifact download is skipped for forked pull requests; correctness and benchmark artifacts are still produced."
+
+      - name: Upload benchmark, comparison, and build artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cachesense-ci-${{ matrix.os }}-${{ github.run_id }}
+          path: |
+            reports/ci/
+            build.log
+            ctest.log
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Publish reviewed-baseline candidate on main
+        if: ${{ success() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-baseline-candidate-${{ matrix.os }}-${{ github.run_id }}
+          path: |
+            reports/ci/gemm.json
+            reports/ci/conv2d/convolution_benchmark.json
+          if-no-files-found: error
+          retention-days: 90
